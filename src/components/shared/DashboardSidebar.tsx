@@ -5,28 +5,24 @@ import { Button } from '@/components/ui/button';
 import { LogOut, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import CreateWorkspace from '@/features/workspace/CreateWorkspace';
+import { useWorkspaceStore } from '@/stores/workspaceStore';
 
 interface DashboardSidebarProps {
   user: any;
 }
 
 export default function DashboardSidebar({ user }: DashboardSidebarProps) {
-  const [workspaces, setWorkspaces] = useState<any[]>([]);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  
+  // Connect to Zustand store
+  const { workspaces, fetchWorkspaces } = useWorkspaceStore();
+
   const supabase = createClient();
 
-  const fetchWorkspaces = async () => {
-    const { data } = await supabase
-      .from('workspaces')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    setWorkspaces(data || []);
-  };
-
+  // Fetch workspaces when component mounts
   useEffect(() => {
     fetchWorkspaces();
-  }, []);
+  }, [fetchWorkspaces]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -63,7 +59,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               No workspaces yet. Create one above.
             </div>
           ) : (
-            workspaces.map((ws) => (
+            workspaces.map((ws: any) => (
               <div
                 key={ws.id}
                 className="px-3 py-2 rounded-md hover:bg-accent cursor-pointer text-sm font-medium"
