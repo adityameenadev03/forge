@@ -12,7 +12,7 @@ export default function CreateWorkspace() {
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const supabase = createClient();
-  const { addWorkspace, fetchWorkspaces } = useWorkspaceStore();
+  const { addWorkspace } = useWorkspaceStore();
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +38,7 @@ export default function CreateWorkspace() {
       toast.error(error.message);
     } else if (data) {
       toast.success('Workspace created successfully!');
-      addWorkspace(data);        // Optimistic update
+      addWorkspace(data);
       setName('');
     }
 
@@ -46,17 +46,18 @@ export default function CreateWorkspace() {
   };
 
   return (
-    <form onSubmit={handleCreate} className="space-y-4">
-      <div>
+    <form onSubmit={handleCreate} className="space-y-5">
+      <div className="space-y-2">
         <Label htmlFor="name">Workspace Name</Label>
         <Input
           id="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Personal Projects"
+          placeholder="e.g. Personal Projects, Acme Corp"
           required
         />
       </div>
+
       <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Creating...' : 'Create Workspace'}
       </Button>
