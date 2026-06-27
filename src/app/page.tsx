@@ -1,16 +1,40 @@
+'use client';
+
+import { useEffect } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import { useRouter, useSearchParams } from 'next/navigation';
+
 export default function Home() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const supabase = createClient();
+
+  useEffect(() => {
+    const code = searchParams.get('code');
+
+    const handleAuth = async () => {
+      if (code) {
+        router.push(`/callback?code=${code}`);
+        return;
+      }
+
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (session) {
+        router.push('/dashboard');
+      } else {
+        router.push('/login');
+      }
+    };
+
+    handleAuth();
+  }, [router, searchParams]);
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
-        <h1 className="text-6xl font-bold tracking-tight mb-4">
-          Welcome to <span className="text-primary">Forge</span>
-        </h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          Building a modern Project Management Dashboard
-        </p>
-        <div className="text-sm text-muted-foreground">
-          Next.js 15 + Supabase + TypeScript
-        </div>
+        <h1 className="text-5xl font-bold mb-4">Forge</h1>
+        <p className="text-xl text-muted-foreground">Redirecting...</p>
       </div>
     </div>
   );
