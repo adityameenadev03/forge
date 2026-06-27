@@ -1,12 +1,5 @@
 import { create } from 'zustand';
-
-interface Workspace {
-  id: string;
-  name: string;
-  slug: string;
-  owner_id: string;
-  created_at: string;
-}
+import type { Workspace } from '@/types';
 
 interface WorkspaceStore {
   workspaces: Workspace[];
@@ -23,7 +16,6 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => ({
 
   setWorkspaces: (workspaces) => {
     set({ workspaces });
-    // Auto-select first workspace if none active
     if (!get().activeWorkspace && workspaces.length > 0) {
       set({ activeWorkspace: workspaces[0] });
     }
@@ -32,7 +24,7 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => ({
   addWorkspace: (workspace) => {
     set((state) => ({
       workspaces: [workspace, ...state.workspaces],
-      activeWorkspace: workspace, // Make newly created one active
+      activeWorkspace: workspace,
     }));
   },
 
@@ -45,6 +37,6 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => ({
       .select('*')
       .order('created_at', { ascending: false });
 
-    set({ workspaces: data || [] });
+    set({ workspaces: data ?? [] });
   },
 }));

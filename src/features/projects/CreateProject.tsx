@@ -37,8 +37,8 @@ export default function CreateProject() {
 
     if (error) {
       toast.error(error.message);
-    } else {
-      toast.success('Project created!');
+    } else if (data) {
+      toast.success('Project created successfully!');
       addProject(data);
       setName('');
       setDescription('');
@@ -48,29 +48,31 @@ export default function CreateProject() {
   };
 
   return (
-    <form onSubmit={handleCreate} className="space-y-4">
-      <div className='space-y-2'>
-        <Label htmlFor="name" >Project Name</Label>
+    <form onSubmit={handleCreate} className="space-y-5 w-full max-w-md">
+      <div className="space-y-2">
+        <Label htmlFor="name">Project Name</Label>
         <Input
           id="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Website Redesign"
+          placeholder="Website Redesign"
           required
         />
       </div>
-      <div className='space-y-2'>
-        <Label htmlFor="description" >Description (optional)</Label>
+
+      <div className="space-y-2">
+        <Label htmlFor="description">Description (optional)</Label>
         <Textarea
           id="description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Brief description of the project"
+          placeholder="Brief description of this project..."
           rows={3}
         />
       </div>
+
       <Button type="submit" disabled={loading} className="w-full">
-        {loading ? 'Creating...' : 'Create Project'}
+        {loading ? 'Creating Project...' : 'Create Project'}
       </Button>
     </form>
   );

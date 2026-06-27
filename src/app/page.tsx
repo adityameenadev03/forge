@@ -7,10 +7,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 export default function Home() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const supabase = createClient();
 
   useEffect(() => {
     const code = searchParams.get('code');
+    const supabase = createClient();
 
     const handleAuth = async () => {
       if (code) {

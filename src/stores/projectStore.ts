@@ -1,14 +1,5 @@
 import { create } from 'zustand';
-
-interface Project {
-  id: string;
-  workspace_id: string;
-  name: string;
-  description?: string;
-  status: 'active' | 'archived';
-  created_at: string;
-  updated_at: string;
-}
+import type { Project } from '@/types';
 
 interface ProjectStore {
   projects: Project[];
@@ -33,6 +24,6 @@ export const useProjectStore = create<ProjectStore>((set) => ({
       .eq('workspace_id', workspaceId)
       .order('created_at', { ascending: false });
 
-    set({ projects: data || [] });
+    set({ projects: data ?? [] });
   },
 }));

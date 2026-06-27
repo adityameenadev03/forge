@@ -6,9 +6,11 @@ import { LogOut, Plus, Building2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import CreateWorkspace from '@/features/workspace/CreateWorkspace';
 import { useWorkspaceStore } from '@/stores/workspaceStore';
+import type { User } from '@supabase/supabase-js';
+import type { Workspace } from '@/types';
 
 interface DashboardSidebarProps {
-  user: any;
+  user: User;
 }
 
 export default function DashboardSidebar({ user }: DashboardSidebarProps) {
@@ -61,7 +63,7 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
               No workspaces yet
             </div>
           ) : (
-            workspaces.map((ws: any) => (
+            workspaces.map((ws: Workspace) => (
               <div
                 key={ws.id}
                 onClick={() => setActiveWorkspace(ws)}
