@@ -12,14 +12,10 @@ interface DashboardSidebarProps {
 }
 
 export default function DashboardSidebar({ user }: DashboardSidebarProps) {
+  const { workspaces, activeWorkspace, setActiveWorkspace, fetchWorkspaces } = useWorkspaceStore();
   const [showCreateForm, setShowCreateForm] = useState(false);
-  
-  // Connect to Zustand store
-  const { workspaces, fetchWorkspaces } = useWorkspaceStore();
-
   const supabase = createClient();
 
-  // Fetch workspaces when component mounts
   useEffect(() => {
     fetchWorkspaces();
   }, [fetchWorkspaces]);
@@ -62,7 +58,12 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
             workspaces.map((ws: any) => (
               <div
                 key={ws.id}
-                className="px-3 py-2 rounded-md hover:bg-accent cursor-pointer text-sm font-medium"
+                onClick={() => setActiveWorkspace(ws)}
+                className={`px-3 py-2 rounded-md cursor-pointer text-sm font-medium transition-colors ${
+                  activeWorkspace?.id === ws.id 
+                    ? 'bg-primary text-primary-foreground' 
+                    : 'hover:bg-accent'
+                }`}
               >
                 {ws.name}
               </div>
@@ -79,6 +80,11 @@ export default function DashboardSidebar({ user }: DashboardSidebarProps) {
           </div>
           <div className="flex-1 truncate">
             <p className="text-sm font-medium">{user?.email}</p>
+            {activeWorkspace && (
+              <p className="text-xs text-muted-foreground truncate">
+                {activeWorkspace.name}
+              </p>
+            )}
           </div>
           <Button variant="ghost" size="icon" onClick={handleSignOut}>
             <LogOut className="h-4 w-4" />
